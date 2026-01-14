@@ -1,0 +1,388 @@
+<!DOCTYPE html> <!-- Dokumen HTML5 -->
+<html lang="id"> <!-- Bahasa halaman: Indonesia -->
+<head>
+  <meta charset="utf-8" /> <!-- Encoding karakter -->
+  <meta name="viewport" content="width=device-width,initial-scale=1" /> <!-- Supaya tampilan responsif di berbagai layar -->
+  <title>Website Pribadi — Irvan Fadilah</title> <!-- Judul halaman -->
+
+  <!-- Mengambil font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    
+    :root{
+      --bg:#11e0e7; /* warna background utama */
+      --card:#0b1220; /* warna kartu (gelap) */
+      --muted:#fdffff; /* teks sekunder: terang agar kontras di atas kartu gelap */
+      --accent:#07d6f1; /* warna aksen biru neon */
+      --glass:rgba(255,255,255,0.04); /* efek kaca */
+      --glass-2:rgba(255,255,255,0.02); /* efek kaca lebih halus */
+      --bg-gif-url: url('https://i.imgur.com/RJMLOnr.gif'); /* background GIF (variabel untuk kemudahan) */
+    }
+
+    
+    [data-theme="light"]{
+      --bg:#c605f7;
+      --card:#383e4117;
+      --muted:#2b3440;
+      --accent:#b208f5;
+      --glass:rgba(2,6,23,0.03);
+      --glass-2:rgba(2,6,23,0.02);
+    }
+
+    /* Pengaturan khusus saat mode terang */
+    [data-theme="light"] .intro{
+  /* TIDAK ADA PUTIH - tetap gelap seperti dark mode */
+  background:linear-gradient(180deg,rgba(0,0,0,0.58),rgba(0,0,0,0.38));
+  color:var(--muted);
+  backdrop-filter:blur(8px);
+}
+    [data-theme="light"] .intro h2{color:var(--bg);}
+    [data-theme="light"] .card{
+  /* KARTU TETAP GELAP - tidak menjadi putih lagi */
+  background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.45));
+  color:var(--muted);
+  box-shadow:0 6px 20px rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.04);
+}
+    [data-theme="light"] .card h3, [data-theme="light"] .project h4, [data-theme="light"] .brand h1{
+  color:#ffffff; /* teks tetap terang */
+  text-shadow:0 0 8px var(--accent);
+}    
+    [data-theme="light"] nav a{
+      /* FONT MENU MENYALA / NEON PADA LIGHT MODE */
+      color:var(--accent);
+      font-weight:700;
+      text-shadow:0 0 6px var(--accent),0 0 12px var(--accent),0 0 20px var(--accent);
+    }
+
+    /* Hover khusus untuk LIGHT MODE agar tetap terang dan neon */
+    [data-theme="light"] nav a:hover{
+      background:rgba(0,0,0,0.08);
+      color:#000000;
+      transform:scale(1.14) rotate(-2deg);
+      text-shadow:0 0 8px var(--accent),0 0 16px var(--accent),0 0 32px var(--accent),0 0 48px var(--accent);
+      box-shadow:0 0 12px var(--accent);
+      border:1px solid rgba(0,0,0,0.25);
+      transition:0.18s ease-out;
+    }
+
+    /* Reset ukuran box agar konsisten */
+    *{box-sizing:border-box}
+
+    
+    html,body{
+      height:100%;margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;
+      /* Gabungkan background GIF dan gradient sebagai fallback */
+      background:var(--bg-gif-url) center/cover fixed no-repeat, linear-gradient(180deg,var(--bg),#071126);
+      color:var(--muted); /* teks default terang */
+    }
+
+    /* Pembungkus utama isi halaman */
+    main{max-width:1000px;margin:36px auto;padding:24px}
+
+    
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+
+    /* Avatar: gunakan <img> sehingga mudah mengganti foto */
+    .avatar img{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block}
+
+    /* Nama (brand) */
+    .brand h1{margin:0;font-size:18px;color:#ffffff;font-weight:800;text-shadow:0 0 8px rgba(0,0,0,0.5);} 
+    .brand p{
+  margin:0;
+  font-size:12px;
+  color:#ffffff !important;
+  text-shadow:0 0 6px var(--accent),0 0 12px var(--accent) !important;
+  font-weight:600;
+}
+
+    /* Menu navigasi */
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:10px}
+    nav a:hover{
+      background:rgba(255,255,255,0.12);
+      color:#ffffff;
+      transform:scale(1.14) rotate(-2deg);
+      text-shadow:0 0 8px var(--accent),0 0 16px var(--accent),0 0 32px var(--accent),0 0 48px var(--accent);
+      box-shadow:0 0 12px var(--accent);
+      border:1px solid rgba(255,255,255,0.25);
+      transition:0.18s ease-out;
+    }
+
+    /* Tombol utama (aksi penting) */
+    .btn{background:linear-gradient(90deg,var(--accent),#3ad9b2);border:none;padding:10px 14px;border-radius:10px;color:#052025;font-weight:600;cursor:pointer}
+
+.btn:hover{
+  transform:scale(1.14) rotate(-2deg);
+  box-shadow:0 0 12px var(--accent);
+  transition:0.18s ease-out;
+}
+    .ghost{background:transparent;border:1px solid var(--glass);padding:8px;border-radius:10px;color:var(--muted)}
+
+    
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center;margin-bottom:28px}
+
+    /* Bagian perkenalan utama */
+    .intro{background:linear-gradient(180deg,rgba(0,0,0,0.58),rgba(0,0,0,0.38));backdrop-filter:blur(8px);padding:20px;border-radius:16px;color:var(--muted)}
+
+    /* Kartu info: teks juga terang */
+.card:hover{
+  /* Tidak mengubah background, jadi TIDAK jadi putih */
+  background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.45));
+  /* Menyalakan semua font dengan efek neon */
+  color:#ffffff;
+  text-shadow:0 0 6px var(--accent),0 0 12px var(--accent),0 0 20px var(--accent);
+  transform:scale(1.02);
+  transition:0.2s ease-out;
+}
+
+/* Glow neon pada teks judul kartu */
+.card:hover h3, .card:hover p{
+  color:#ffffff !important;
+  text-shadow:0 0 8px var(--accent),0 0 16px var(--accent);
+}
+    .card{background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.45));padding:18px;border-radius:14px;color:var(--muted);box-shadow:0 6px 20px rgba(0,0,0,0.45)}
+    .card h3{margin:0 0 10px;color:#ffffff}
+
+    /* Grid (susunan kolom) */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .project{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;color:var(--muted);min-height:100px}
+    .project h4{margin:0 0 6px;color:#ffffff;font-size:15px}
+
+    
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid var(--glass);
+  background:rgba(0, 0, 0, 0.45);
+  color:#ffffff !important;
+  text-shadow:0 0 6px var(--accent);
+  outline:none;
+  font-weight:600;
+}
+
+    
+    footer{margin-top:28px;color:#ffffff;font-size:13px;text-align:center;text-shadow:0 0 6px var(--accent),0 0 12px rgba(59,130,246,0.25);}
+
+    /* Responsive kecil */
+    @media(max-width:880px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+  .neon-toggle{
+      /* membuat tulisan toggle tetap neon pada dark mode */
+      color:var(--accent) !important;
+      font-weight:700;
+      text-shadow:0 0 6px var(--accent),0 0 12px var(--accent);
+    }
+
+    [data-theme="light"] .neon-toggle{
+      /* memastikan toggle tetap neon menyala saat mode terang */
+      color:var(--accent) !important;
+      text-shadow:0 0 8px var(--accent),0 0 16px var(--accent),0 0 28px var(--accent) !important;
+    }
+
+.intro h2 { color:#ffffff; text-shadow:0 0 10px var(--accent); }
+.intro p { color: rgba(255,255,255,0.92); text-shadow:0 0 3px rgba(0,0,0,0.45); }
+
+/* Pastikan link ghost (Hubungi) terlihat dan bersinar saat hover */
+.ghost:hover{
+  color:#ffffff;
+  text-shadow:0 0 10px var(--accent);
+  background:rgba(59,130,246,0.08);
+  transform:scale(1.14) rotate(-2deg);
+  box-shadow:0 0 12px var(--accent);
+  transition:0.18s ease-out;
+}
+
+/* Pastikan Lihat Portofolio terlihat jelas */
+a.btn, a.btn:visited{ color:#052025 !important; }
+
+/* Jika ada teks inline yang masih memakai var(--muted), paksa tampil terang di intro */
+.intro *{ color:inherit; }
+
+
+/* ==============================
+   FORCE NEON (ACTIVE BY DEFAULT)
+   - Menyalakan font tanpa perlu hover
+   ==============================
+*/
+
+/* Navbar links selalu neon */
+nav a{
+  color:var(--accent) !important;
+  font-weight:700;
+  text-shadow:0 0 6px var(--accent),0 0 12px rgba(59,130,246,0.25);
+}
+
+/* Intro heading & paragraph selalu menyala */
+.intro h2{ color:#ffffff !important; text-shadow:0 0 12px var(--accent),0 0 28px rgba(59,130,246,0.14) !important; }
+.intro p{ color:rgba(250, 250, 250, 0.95) !important; text-shadow:0 0 6px rgba(0,0,0,0.35) !important; }
+
+/* Skill badges selalu glowing */
+.skill{ color:#eaf4ff !important; text-shadow:0 0 8px var(--accent),0 0 16px rgba(59,130,246,0.12) !important; border-color:rgba(59,130,246,0.18) !important; }
+
+/* Buttons always glowing */
+.btn{ box-shadow:0 6px 30px rgba(59,130,246,0.12) !important; }
+.ghost{ color:var(--accent) !important; text-shadow:0 0 8px var(--accent) !important; }
+
+/* Card headers and project titles always glow */
+.card h3, .project h4, .brand h1{
+  color:#ffffff !important;
+  text-shadow:0 0 8px var(--accent) !important;
+}
+
+/* Ensure inputs placeholder readable */
+input::placeholder, textarea::placeholder{
+  color:rgba(255,255,255,0.85) !important;
+  text-shadow:0 0 4px var(--accent);
+  font-weight:600;
+}
+
+
+/* ==============================
+   FORCE NEON FOR ALL CARD + PROJECT TEXT
+   ==============================
+*/
+
+/* Semua paragraf dalam .card selalu terang + neon */
+.card p{
+  color:#ffffff !important;
+  text-shadow:0 0 6px var(--accent), 0 0 14px var(--accent) !important;
+  font-weight:600;
+}
+
+/* Semua deskripsi project A/B/C menyala neon */
+.project p{
+  color:#ffffff !important;
+  text-shadow:0 0 6px var(--accent), 0 0 14px var(--accent) !important;
+  font-weight:600;
+}
+
+  </style>
+</head>
+
+<body data-theme="dark"> <!-- Default: dark mode -->
+  <main>
+
+    
+    <header>
+      <div class="brand">
+        <!-- Avatar: gunakan direct Imgur link yang sudah kamu pilih -->
+        <div class="avatar"><img src="https://i.imgur.com/2ZoxxW9.jpeg" alt="Avatar Irvan"/></div>
+        <div>
+          <h1>Irvan Fadilah</h1> <!-- Nama ditampilkan -->
+          <p>Designer & Frontend • Indonesia</p>
+        </div>
+      </div>
+
+      <!-- Navigasi utama -->
+      <nav>
+        
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="ghost neon-toggle" aria-label="Toggle theme">Toggle</button> <!-- Tombol ganti tema -->
+      </nav>
+    </header>
+
+    
+    <section class="hero">
+      <div class="intro">
+        <h2>Hi — saya Irvan Fadilah.</h2>
+        <p>Saya merancang antarmuka yang rapi dan membuat website yang responsif. Fokus saya adalah menghadirkan pengalaman yang mudah digunakan dan bekerja dengan cepat.</p>
+        <div class="skills" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+          <div class="skill" style="background:linear-gradient(90deg,rgba(0,255,246,0.06),rgba(255,0,212,0.03));padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:700;border:1px solid rgba(0,255,246,0.04);">HTML</div>
+          <div class="skill" style="background:linear-gradient(90deg,rgba(0,255,246,0.06),rgba(255,0,212,0.03));padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:700;border:1px solid rgba(0,255,246,0.04);">CSS</div>
+          <div class="skill" style="background:linear-gradient(90deg,rgba(0,255,246,0.06),rgba(255,0,212,0.03));padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:700;border:1px solid rgba(0,255,246,0.04);">JavaScript</div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          
+          <a href="#contact" class="ghost">Hubungi</a>
+        </div>
+      </div>
+
+      <!-- Informasi singkat -->
+      <aside class="card">
+        <h3>Quick info</h3>
+        <p margin:0 0 10px">Freelance • Tersedia • Mahasiswa</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Email: irfanfadillah485@gmail.com</p>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 0">Telepon: +62 8999989100</p>
+      </aside>
+    </section>
+
+    
+
+
+
+    
+
+
+    
+    <section id="contact" class="card" style="margin-top:18px">
+      <h3>Kontak</h3>
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <input id="name" placeholder="Nama" required />
+        <input id="email" placeholder="Email" type="email" required />
+        <textarea id="message" rows="4" placeholder="Tulis pesan..." required></textarea>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="btn">Kirim</button>
+          <button type="button" class="ghost" onclick="resetForm()">Reset</button>
+        </div>
+      </form>
+      <p id="formMsg";margin-top:10px;font-size:13px"></p>
+    </section>
+
+    <footer>
+      © 2025 — Irvan Fadilah • Dibuat dengan kesabaran dan ❤️
+    </footer>
+  </main>
+
+  
+  <script>
+    // Scroll halus saat klik menu (anchor link)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if(!target) return; window.scrollTo({top:target.getBoundingClientRect().top + window.scrollY - 20,behavior:'smooth'});
+      });
+    });
+
+    // Tombol ganti tema (dark / light) dan disimpan ke localStorage
+    const btn = document.getElementById('themeToggle');
+    const root = document.body;
+    const saved = localStorage.getItem('theme');
+    if(saved==='light') root.setAttribute('data-theme','light');
+    btn.addEventListener('click', ()=>{
+      const current = root.getAttribute('data-theme')==='light' ? 'light' : 'dark';
+      const next = current==='light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Proses kirim form (hanya simulasi, tidak benar-benar mengirim data)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const formMsg = document.getElementById('formMsg');
+      if(!name||!email||!msg){formMsg.textContent='Mohon lengkapi semua bidang.';return false}
+      formMsg.style.color='var(--accent)';
+      formMsg.textContent='Terima kasih, pesan Anda telah berhasil terkirim.';
+      // Mengosongkan form setelah beberapa saat
+      setTimeout(()=>{document.getElementById('contactForm').reset();},1200);
+      return false;
+    }
+    function resetForm(){document.getElementById('contactForm').reset();document.getElementById('formMsg').textContent='';}
+
+    // Efek animasi muncul saat halaman dibuka
+    document.querySelectorAll('.card, .project, .intro').forEach((el,i)=>{
+      el.style.opacity=0; el.style.transform='translateY(8px)';
+      setTimeout(()=>{el.style.transition='all 450ms cubic-bezier(.2,.9,.25,1)';el.style.opacity=1;el.style.transform='none'}, 120 + i*80);
+    });
+  </script>
+</body>
+</html>
